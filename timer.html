@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ponnu's Birthday Countdown 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#080810;min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  overflow:hidden;position:relative;
+}
+
+/* Aurora */
+.aurora{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.aurora-band{position:absolute;width:200%;height:260px;border-radius:50%;filter:blur(55px);opacity:0;animation:auroraDance var(--d) ease-in-out infinite alternate;}
+.a1{background:linear-gradient(90deg,#ff6b9d33,#c77dff33);top:5%;left:-50%;--d:9s;}
+.a2{background:linear-gradient(90deg,#c77dff22,#56cfba22);top:50%;left:-30%;--d:12s;animation-delay:3s;}
+@keyframes auroraDance{0%{opacity:0;transform:translateX(0);}50%{opacity:0.8;}100%{opacity:0.3;transform:translateX(15%);}}
+
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+.star{position:absolute;border-radius:50%;background:white;animation:twinkle var(--d) ease-in-out infinite alternate;}
+@keyframes twinkle{from{opacity:0.1;}to{opacity:0.9;}}
+
+/* Fireflies */
+.firefly{position:fixed;width:4px;height:4px;border-radius:50%;background:#ffffaa;pointer-events:none;z-index:2;box-shadow:0 0 5px 2px #ffffaa55;animation:fireflyFloat var(--fd) ease-in-out infinite,fireflyBlink var(--fb) ease-in-out infinite;}
+@keyframes fireflyFloat{0%{transform:translate(0,0);}25%{transform:translate(var(--fx1),var(--fy1));}50%{transform:translate(var(--fx2),var(--fy2));}75%{transform:translate(var(--fx1),0);}100%{transform:translate(0,0);}}
+@keyframes fireflyBlink{0%,100%{opacity:0.1;}50%{opacity:1;}}
+
+.wrap{
+  position:relative;z-index:10;
+  display:flex;flex-direction:column;
+  align-items:center;gap:36px;
+  padding:40px 20px;text-align:center;
+}
+
+.moon{font-size:3rem;animation:moonFloat 4s ease-in-out infinite alternate;}
+@keyframes moonFloat{from{transform:translateY(0) rotate(-5deg);}to{transform:translateY(-14px) rotate(5deg);}}
+
+.ponnu-name{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.8rem,7vw,3rem);
+  background:linear-gradient(135deg,#ff6b9d,#c77dff,#ffd6e8,#ff6b9d);
+  background-size:300% 300%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:nameShimmer 4s ease-in-out infinite;
+}
+@keyframes nameShimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.4rem,5vw,2.6rem);
+  color:#ffd6e8;font-style:italic;
+  letter-spacing:0.02em;line-height:1.2;
+}
+h1 span{color:#ff6b9d;}
+.subtitle{font-size:clamp(0.8rem,2.8vw,0.95rem);color:#7a6e8a;letter-spacing:0.15em;text-transform:uppercase;margin-top:6px;}
+
+.date-badge{
+  background:rgba(255,107,157,0.08);
+  border:1px solid rgba(255,107,157,0.3);
+  border-radius:50px;padding:10px 28px;
+  font-size:0.9rem;color:#ffb3cf;letter-spacing:0.1em;
+}
+
+/* Countdown */
+.countdown-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+.unit{
+  display:flex;flex-direction:column;align-items:center;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,107,157,0.2);
+  border-radius:20px;padding:20px 22px 16px;
+  min-width:85px;backdrop-filter:blur(10px);
+  box-shadow:0 4px 30px rgba(255,107,157,0.08),inset 0 1px 0 rgba(255,255,255,0.06);
+  position:relative;overflow:hidden;
+}
+.unit::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,107,157,0.5),transparent);}
+.unit-val{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,6vw,3rem);
+  color:#fff;line-height:1;font-weight:700;
+  transition:all 0.3s;
+}
+.unit-label{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:#ff6b9d;margin-top:8px;}
+
+/* Birthday message */
+.birthday-msg{display:none;flex-direction:column;align-items:center;gap:14px;}
+.birthday-msg.show{display:flex;}
+.birthday-msg h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,5vw,2.8rem);color:#ff6b9d;font-style:italic;}
+
+/* Locked button */
+.btn-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;}
+
+.next-btn{
+  padding:14px 42px;
+  border-radius:50px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;letter-spacing:0.06em;
+  cursor:not-allowed;border:none;
+  transition:transform 0.2s,box-shadow 0.2s;
+  margin-top:4px;
+}
+.next-btn.locked{
+  background:rgba(255,255,255,0.06);
+  color:#6a5e7a;
+  border:1px solid rgba(255,107,157,0.15);
+  box-shadow:none;
+}
+.next-btn.unlocked{
+  background:linear-gradient(135deg,#ff6b9d,#c77dff);
+  color:white;cursor:pointer;
+  box-shadow:0 4px 24px rgba(255,107,157,0.4);
+}
+.next-btn.unlocked:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 32px rgba(255,107,157,0.55);}
+
+.lock-hint{
+  font-size:0.78rem;color:#6a5e7a;
+  letter-spacing:0.08em;
+  display:flex;align-items:center;gap:6px;
+}
+.lock-hint.hidden{opacity:0;pointer-events:none;}
+
+/* locked shake on click */
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.shake{animation:shake 0.3s ease-in-out;}
+
+/* Petals */
+.petal{position:fixed;pointer-events:none;z-index:2;animation:fall linear infinite;opacity:0.6;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:0;}10%{opacity:0.6;}90%{opacity:0.4;}100%{transform:translateY(105vh) rotate(360deg);opacity:0;}}
+</style>
+</head>
+<body>
+<div class="aurora"><div class="aurora-band a1"></div><div class="aurora-band a2"></div></div>
+<div class="stars" id="stars"></div>
+
+<div class="wrap">
+  <div class="moon">🌙</div>
+
+  <div class="ponnu-name">Happy Birthday Ponnu 🌸</div>
+
+  <div>
+    <h1>Counting down to<br><span>Ponnu's Birthday</span> 🎂</h1>
+    <p class="subtitle">March 19 · Something special awaits</p>
+  </div>
+
+  <div class="date-badge">🗓️ March 19</div>
+
+  <div class="countdown-row" id="countdownRow">
+    <div class="unit"><div class="unit-val" id="days">--</div><div class="unit-label">Days</div></div>
+    <div class="unit"><div class="unit-val" id="hours">--</div><div class="unit-label">Hours</div></div>
+    <div class="unit"><div class="unit-val" id="mins">--</div><div class="unit-label">Minutes</div></div>
+    <div class="unit"><div class="unit-val" id="secs">--</div><div class="unit-label">Seconds</div></div>
+  </div>
+
+  <div class="birthday-msg" id="birthdayMsg">
+    <h2>🎉 The day is here, Ponnu! 🎉</h2>
+    <p style="color:#ffd6e8;font-size:1.1rem;font-style:italic;">Your surprise is ready 💕</p>
+  </div>
+
+  <div class="btn-wrap">
+    <button class="next-btn locked" id="nextBtn" onclick="handleBtnClick()">🎁 Open Your Gift</button>
+    <span class="lock-hint" id="lockHint">🔒 Unlocks on your birthday!</span>
+  </div>
+</div>
+
+<script>
+// Stars
+const starsEl=document.getElementById('stars');
+for(let i=0;i<130;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*2+0.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(Math.random()*3+1.5).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s;`;
+  starsEl.appendChild(s);
+}
+
+// Fireflies
+for(let i=0;i<16;i++){
+  const f=document.createElement('div');f.className='firefly';
+  f.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--fd:${(Math.random()*6+5).toFixed(1)}s;--fb:${(Math.random()*2+1.5).toFixed(1)}s;--fx1:${(Math.random()*50-25).toFixed(0)}px;--fy1:${(Math.random()*50-25).toFixed(0)}px;--fx2:${(Math.random()*50-25).toFixed(0)}px;--fy2:${(Math.random()*50-25).toFixed(0)}px;animation-delay:${(Math.random()*5).toFixed(1)}s;`;
+  document.body.appendChild(f);
+}
+
+// Petals
+const pe=['🌸','🌺','✿','❀'];
+for(let i=0;i<10;i++){
+  const p=document.createElement('div');p.className='petal';
+  p.textContent=pe[Math.floor(Math.random()*pe.length)];
+  p.style.cssText=`left:${Math.random()*100}%;font-size:${Math.random()*10+8}px;animation-duration:${(Math.random()*8+6).toFixed(1)}s;animation-delay:${(Math.random()*8).toFixed(1)}s;`;
+  document.body.appendChild(p);
+}
+
+function pad(n){return String(n).padStart(2,'0');}
+
+let birthdayReached = false;
+
+function tick(){
+  const now=new Date();
+  const target=new Date(now.getFullYear(),2,19,0,0,0); // March 19
+  if(now>target) target.setFullYear(target.getFullYear()+1);
+
+  const diff=target-now;
+
+  if(diff<=0){
+    if(!birthdayReached){
+      birthdayReached=true;
+      document.getElementById('countdownRow').style.display='none';
+      document.getElementById('birthdayMsg').classList.add('show');
+      unlockButton();
+    }
+    return;
+  }
+
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor((diff%86400000)/3600000);
+  const m=Math.floor((diff%3600000)/60000);
+  const s=Math.floor((diff%60000)/1000);
+
+  document.getElementById('days').textContent=pad(d);
+  document.getElementById('hours').textContent=pad(h);
+  document.getElementById('mins').textContent=pad(m);
+  document.getElementById('secs').textContent=pad(s);
+}
+
+function unlockButton(){
+  const btn=document.getElementById('nextBtn');
+  const hint=document.getElementById('lockHint');
+  btn.classList.remove('locked');
+  btn.classList.add('unlocked');
+  hint.classList.add('hidden');
+  // Confetti burst
+  for(let i=0;i<30;i++) spawnConfetti();
+}
+
+function handleBtnClick(){
+  if(birthdayReached){
+    window.location.href='birthday.html';
+  } else {
+    const btn=document.getElementById('nextBtn');
+    btn.classList.add('shake');
+    setTimeout(()=>btn.classList.remove('shake'),350);
+  }
+}
+
+function spawnConfetti(){
+  const colors=['#ff6b9d','#c77dff','#ffd6e8','#ffcf00','#56cfba'];
+  const c=document.createElement('div');
+  c.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:0;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};pointer-events:none;z-index:9999;animation:confettiFall ${(Math.random()*1.5+1).toFixed(1)}s linear forwards;animation-delay:${(Math.random()*0.5).toFixed(1)}s;`;
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),2500);
+}
+
+const styleEl=document.createElement('style');
+styleEl.textContent=`@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}`;
+document.head.appendChild(styleEl);
+
+tick();
+setInterval(tick,1000);
+</script>
+</body>
+</html>

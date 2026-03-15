@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ponnu 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: #060612;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  overflow: hidden; position: relative;
+}
+
+/* Aurora */
+.aurora { position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden; }
+.aurora-band {
+  position:absolute; width:200%; height:280px;
+  border-radius:50%; filter:blur(55px); opacity:0;
+  animation: auroraDance var(--d) ease-in-out infinite alternate;
+}
+.a1{background:linear-gradient(90deg,#ff6b9d44,#c77dff44,#56cfba33);top:5%;left:-50%;--d:8s;}
+.a2{background:linear-gradient(90deg,#c77dff33,#ff6b9d33,#ffd6e822);top:35%;left:-30%;--d:11s;animation-delay:2s;}
+.a3{background:linear-gradient(90deg,#56cfba22,#c77dff33);top:65%;left:-40%;--d:9s;animation-delay:1s;}
+@keyframes auroraDance {
+  0%{opacity:0;transform:translateX(0) scaleY(1);}
+  50%{opacity:1;}
+  100%{opacity:0.4;transform:translateX(18%) scaleY(1.3);}
+}
+
+/* Stars */
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+.star{position:absolute;border-radius:50%;background:white;animation:twinkle var(--d) ease-in-out infinite alternate;}
+@keyframes twinkle{from{opacity:0.1;}to{opacity:1;}}
+
+/* Shooting star */
+.shooting-star {
+  position:fixed; width:4px; height:4px;
+  background:white; border-radius:50%; z-index:5;
+  pointer-events:all; cursor:pointer;
+  filter:drop-shadow(0 0 8px white) drop-shadow(0 0 16px #ffddaa);
+  transition: filter 0.2s;
+}
+.shooting-star:hover { filter:drop-shadow(0 0 12px #ffddaa) drop-shadow(0 0 24px #ffaa00); }
+.shooting-star::after {
+  content:'';position:absolute;top:50%;right:100%;
+  transform:translateY(-50%);
+  width:70px;height:1px;
+  background:linear-gradient(to left,rgba(255,255,255,0.8),transparent);
+}
+@keyframes shoot {
+  0%{transform:translate(0,0);opacity:1;}
+  100%{transform:translate(280px,180px);opacity:0;}
+}
+
+/* Fireflies */
+.firefly {
+  position:fixed;width:5px;height:5px;border-radius:50%;
+  background:#ffffaa;pointer-events:none;z-index:3;
+  box-shadow:0 0 6px 2px #ffffaa66;
+  animation:fireflyFloat var(--fd) ease-in-out infinite,
+            fireflyBlink var(--fb) ease-in-out infinite;
+}
+@keyframes fireflyFloat {
+  0%{transform:translate(0,0);}
+  25%{transform:translate(var(--fx1),var(--fy1));}
+  50%{transform:translate(var(--fx2),var(--fy2));}
+  75%{transform:translate(var(--fx1),0);}
+  100%{transform:translate(0,0);}
+}
+@keyframes fireflyBlink{0%,100%{opacity:0.15;}50%{opacity:1;}}
+
+/* Main container */
+.container {
+  position:relative;z-index:10;
+  display:flex;flex-direction:column;
+  align-items:center;gap:26px;
+  padding:40px 20px;text-align:center;
+}
+
+/* Heart */
+.heart-wrap{position:relative;cursor:default;}
+.heart {
+  font-size:90px;
+  animation:heartbeat 1.4s ease-in-out infinite;
+  filter:drop-shadow(0 0 30px #ff6b9d) drop-shadow(0 0 60px #ff6b9d66);
+  display:block;user-select:none;
+}
+@keyframes heartbeat {
+  0%,100%{transform:scale(1);}14%{transform:scale(1.18);}
+  28%{transform:scale(1);}42%{transform:scale(1.12);}70%{transform:scale(1);}
+}
+.heart-pulse {
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:90px;height:90px;border-radius:50%;
+  border:2px solid #ff6b9d;
+  animation:pulse-ring 1.4s ease-out infinite;opacity:0;
+}
+@keyframes pulse-ring{
+  0%{transform:translate(-50%,-50%) scale(0.8);opacity:0.8;}
+  100%{transform:translate(-50%,-50%) scale(2.2);opacity:0;}
+}
+
+/* Animated name */
+.ponnu-name {
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(2.5rem,10vw,4.5rem);
+  background:linear-gradient(135deg,#ff6b9d,#c77dff,#ffd6e8,#ff9a56,#ff6b9d);
+  background-size:300% 300%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:nameShimmer 4s ease-in-out infinite, fadeUp 1s 0.3s both;
+  letter-spacing:0.05em;
+}
+@keyframes nameShimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+
+.tagline {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1rem,3.5vw,1.4rem);
+  color:#ffd6e8;font-style:italic;
+  letter-spacing:0.04em;
+  opacity:0;animation:fadeUp 1s 0.7s forwards;
+}
+.sub-tagline {
+  font-size:clamp(0.75rem,2.5vw,0.9rem);
+  color:#6a5e7a;letter-spacing:0.15em;
+  text-transform:uppercase;margin-top:6px;
+  opacity:0;animation:fadeUp 1s 1s forwards;
+}
+.shoot-hint {
+  font-size:0.8rem;color:#a899c0;
+  letter-spacing:0.08em;
+  opacity:0;animation:fadeUp 1s 1.3s forwards;
+}
+.open-btn {
+  padding:15px 44px;
+  background:linear-gradient(135deg,#ff6b9d,#c77dff);
+  color:white;border:none;border-radius:50px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;letter-spacing:0.08em;
+  opacity:0;animation:fadeUp 1s 1.6s forwards;
+  transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 4px 24px rgba(255,107,157,0.4);
+  cursor:pointer;
+}
+.open-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 32px rgba(255,107,157,0.6);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* Petals */
+.petal{position:fixed;pointer-events:none;z-index:2;animation:fall linear infinite;opacity:0.6;}
+@keyframes fall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:0;}
+  10%{opacity:0.6;}90%{opacity:0.4;}
+  100%{transform:translateY(105vh) rotate(360deg);opacity:0;}
+}
+
+/* Wish popup */
+.wish-popup {
+  position:fixed;top:24px;left:50%;
+  transform:translateX(-50%) translateY(-100px);
+  background:rgba(15,8,35,0.92);
+  border:1px solid rgba(255,107,157,0.4);
+  border-radius:20px;padding:14px 28px;
+  font-family:'Playfair Display',serif;
+  font-style:italic;color:#ffd6e8;font-size:1rem;
+  backdrop-filter:blur(12px);z-index:999;
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events:none;
+  box-shadow:0 8px 30px rgba(0,0,0,0.5);
+}
+.wish-popup.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="aurora">
+  <div class="aurora-band a1"></div>
+  <div class="aurora-band a2"></div>
+  <div class="aurora-band a3"></div>
+</div>
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <div class="heart-wrap">
+    <div class="heart-pulse"></div>
+    <span class="heart">💗</span>
+  </div>
+
+  <div class="ponnu-name">Ponnu ✨</div>
+
+  <div>
+    <p class="tagline">Something made just for you, from my heart 💕</p>
+    <p class="sub-tagline">A little surprise awaits 🌸</p>
+  </div>
+
+  <p class="shoot-hint">🌠 Tap a shooting star to make a wish!</p>
+
+  <button class="open-btn" onclick="window.location.href='timer.html'">Open Birthday Countdown →</button>
+</div>
+
+<div class="wish-popup" id="wishPopup">🌠 Your wish is sent to the stars!</div>
+
+<script>
+// Stars
+const starsEl=document.getElementById('stars');
+for(let i=0;i<140;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*2+0.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(Math.random()*3+1.5).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s;`;
+  starsEl.appendChild(s);
+}
+
+// Petals
+const pe=['🌸','🌺','✿','❀','🌹'];
+for(let i=0;i<14;i++){
+  const p=document.createElement('div');p.className='petal';
+  p.textContent=pe[Math.floor(Math.random()*pe.length)];
+  p.style.cssText=`left:${Math.random()*100}%;font-size:${Math.random()*10+8}px;animation-duration:${(Math.random()*10+7).toFixed(1)}s;animation-delay:${(Math.random()*10).toFixed(1)}s;`;
+  document.body.appendChild(p);
+}
+
+// Fireflies
+for(let i=0;i<20;i++){
+  const f=document.createElement('div');f.className='firefly';
+  f.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--fd:${(Math.random()*6+5).toFixed(1)}s;--fb:${(Math.random()*2+1.5).toFixed(1)}s;--fx1:${(Math.random()*60-30).toFixed(0)}px;--fy1:${(Math.random()*60-30).toFixed(0)}px;--fx2:${(Math.random()*60-30).toFixed(0)}px;--fy2:${(Math.random()*60-30).toFixed(0)}px;animation-delay:${(Math.random()*5).toFixed(1)}s;`;
+  document.body.appendChild(f);
+}
+
+// Shooting stars
+const wishes=[
+  '🌠 Your wish is sent to the stars!',
+  '✨ May all your dreams come true!',
+  '💫 The universe heard you!',
+  '🌙 Your wish is on its way to Ponnu!',
+  '🌟 Something beautiful is coming!',
+];
+
+function spawnShootingStar(){
+  const s=document.createElement('div');
+  s.className='shooting-star';
+  s.style.cssText=`top:${Math.random()*55}%;left:${Math.random()*65}%;`;
+  document.body.appendChild(s);
+
+  let timer=setTimeout(()=>{
+    if(document.body.contains(s)){s.remove();spawnShootingStar();}
+  },5000);
+
+  s.addEventListener('click',()=>{
+    clearTimeout(timer);
+    s.style.animation='shoot 1s ease-out forwards';
+    const popup=document.getElementById('wishPopup');
+    popup.textContent=wishes[Math.floor(Math.random()*wishes.length)];
+    popup.classList.add('show');
+    setTimeout(()=>popup.classList.remove('show'),2500);
+    setTimeout(()=>{s.remove();spawnShootingStar();},1000);
+  });
+}
+
+for(let i=0;i<3;i++) setTimeout(spawnShootingStar,i*1600+800);
+</script>
+</body>
+</html>
