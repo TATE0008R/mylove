@@ -197,10 +197,26 @@ function pad(n){return String(n).padStart(2,'0');}
 
 let birthdayReached = false;
 
+// Check if today IS already the birthday — unlock immediately
+(function(){
+  const now=new Date();
+  const todayDate=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
+  const birthdayDate=now.getFullYear()*10000+3*100+19;
+  if(todayDate===birthdayDate){
+    birthdayReached=true;
+    document.getElementById('countdownRow').style.display='none';
+    document.getElementById('birthdayMsg').classList.add('show');
+    unlockButton();
+  }
+})();
+
 function tick(){
   const now=new Date();
   const target=new Date(now.getFullYear(),2,19,0,0,0); // March 19
-  if(now>target) target.setFullYear(target.getFullYear()+1);
+  // Only push to next year if today's date is strictly after March 19
+  const todayDate = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
+  const birtdayDate = now.getFullYear()*10000 + 3*100 + 19;
+  if(todayDate > birtdayDate) target.setFullYear(target.getFullYear()+1);
 
   const diff=target-now;
 
